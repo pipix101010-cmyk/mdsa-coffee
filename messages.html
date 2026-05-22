@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Хабарламалар</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    background:#f5f1eb;
+    padding:40px;
+}
+
+h1{
+    text-align:center;
+    margin-bottom:40px;
+}
+
+.box{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:10px;
+    box-shadow:0 0 10px rgba(0,0,0,0.1);
+}
+
+</style>
+
+</head>
+<body>
+
+<h1>Клиент хабарламалары</h1>
+
+<div id="messages"></div>
+
+<script>
+
+let messages = JSON.parse(localStorage.getItem("messages")) || [];
+
+let container = document.getElementById("messages");
+
+messages.forEach(function(msg){
+
+    container.innerHTML += `
+    
+    <div class="box">
+
+    <h3>${msg.name}</h3>
+
+    <p><b>Телефон:</b> ${msg.phone}</p>
+
+    <p>${msg.message}</p>
+
+    </div>
+
+    `;
+
+});
+
+</script>
+
+</body>
+</html>
